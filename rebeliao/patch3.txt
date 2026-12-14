@@ -1,0 +1,71 @@
+@@@@OLD
+t.assign(S,{looted:0,loo
+@@@@NEW
+t.assign(S,{crHint:false,looted:0,loo
+@@@@END
+@@@@OLD
+e;
+ let spd=(P.crouch?1.9:P.sprinting?(P.st<25?4.7:5.6):P.aiming?2.4:3.9)*(tm<1&&!P.sprinting?clamp(tm*1.3,.4,1):1);if(ml>0){i
+@@@@NEW
+e;
+ let spd=P.crouch?1.9:P.sprinting?(P.st<25?4.8:5.6):P.aiming?2.2:3.6;if(touchMode&&!P.sprinting&&!TJ.auto&&tm<.62)spd=P.crouch||P.aiming?spd*clamp(tm/.62,.45,1):lerp(1.1,2.1,clamp(tm/.62,0,1));if(!touchMode&&(K.ControlLeft||K.AltLeft)&&!P.sprinting)spd=Math.min(spd,2);if(ml>0){i
+@@@@END
+@@@@OLD
+(touchMode&&tm>.93&&iz>.55))&&iz>0&&P.
+@@@@NEW
+(touchMode&&TJ.auto))&&iz>0&&P.
+@@@@END
+@@@@OLD
+ if(KP.KeyC)P.crouch=!P.crouch;
+ P.aiming=(
+@@@@NEW
+ if(KP.KeyC){P.crouch=!P.crouch;if(P.crouch&&!S.crHint){S.crHint=true;toast('Agachado: modo discreto. Só te veem de frente');}}
+ P.aiming=(
+@@@@END
+@@@@OLD
+rn;g.hp-=dmg;if(g.hp<=0)
+@@@@NEW
+rn;g.hp-=dmg;g.wind=0;if(g.hp<=0)
+@@@@END
+@@@@OLD
+[1]});}if(g.swing>0){const k=g.swing/.35;R.aR.s.rota
+@@@@NEW
+[1]});}if(g.wind>0){R.aR.s.rotation.set(-2.4,0,-.2);R.aL.s.rotation.set(-2.1,0,.2);R.aR.e.rotation.x=R.aL.e.rotation.x=-.7;R.spine.rotation.x=-.14;}else if(g.swing>0){const k=g.swing/.3;R.aR.s.rota
+@@@@END
+@@@@OLD
+ax(S.shake,.3);}
+    if(g.st
+@@@@NEW
+ax(S.shake,.12);}}}else if(d<2.1&&g.mel<=0)g.wind=.42;}
+    if(g.st
+@@@@END
+@@@@OLD
+g.pos.x)*k*.7;P.pos.z+=(P.pos.z-g.pos.z)*k*.7;collide(P.pos,.32,P.pos.y);P.stag=.5;hurtP(g.kind==='officer'?14:18,g.pos);SND.
+@@@@NEW
+g.pos.x)*k*.4;P.pos.z+=(P.pos.z-g.pos.z)*k*.4;collide(P.pos,.32,P.pos.y);P.stag=.28;hurtP(g.kind==='officer'?12:16,g.pos);SND.
+@@@@END
+@@@@OLD
+g.pos.y)<1){g.mel=1.2+rnd()*.4;g.swing=.35;const k=1/(d
+@@@@NEW
+g.pos.y)<1){if(g.wind>0){g.wind-=dt;if(g.wind<=0){g.mel=1.5+rnd()*.6;g.swing=.3;if(d<2.4){const k=1/(d
+@@@@END
+@@@@OLD
+ if(tg.isP&&d<2.2&&g.kind!=='mg'&&g.mel<=0&&!P.dead&&M
+@@@@NEW
+ if(tg.isP&&g.kind!=='mg'&&!P.dead&&M
+@@@@END
+@@@@OLD
+.detect=1;g.fireCd=.7+rn
+@@@@NEW
+.detect=1;g.mel=Math.max(g.mel||0,.7);g.fireCd=.7+rn
+@@@@END
+@@@@OLD
+2)cone=1;if(d<1.8&&P.spr
+@@@@NEW
+2)cone=1;if(P.cr>.5&&!combatLike(g)&&(c<.75||d>range*.6))return 0;if(d<1.8&&P.spr
+@@@@END
+@@@@OLD
+clamp((sp-2.6)/2.2,0,1),mov=Ma
+@@@@NEW
+clamp((sp-2.4)/2.8,0,1),mov=Ma
+@@@@END
