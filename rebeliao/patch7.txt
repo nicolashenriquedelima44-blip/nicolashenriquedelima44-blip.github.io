@@ -1,0 +1,78 @@
+@@@@OLD
+=Math.tan(.19)*len;s.beam
+@@@@NEW
+=Math.tan(.15)*len;s.beam
+@@@@END
+@@@@OLD
+n(){const n=S.step||1,keep={de
+@@@@NEW
+n(){const n=MSTART[S.step||1]||1,keep={de
+@@@@END
+@@@@OLD
+le',path:[[-29.4,9.8],[-29.4,-1.6]],look:1.25},{kind:'rif
+@@@@NEW
+le',path:[[-30.4,9.9]],look:Math.PI/2},{kind:'rif
+@@@@END
+@@@@OLD
+fote te viu!',1);for(const g of GUARDS)if(!downG(g)&&d2(g.pos,P.pos)<40)enterCombat(g,true,P.pos.clone());}}else S.bea
+@@@@NEW
+fote te viu! Saia da luz',1);SND.alarm();for(const g of GUARDS){if(downG(g)||g.state==='held'||combatLike(g)||d2(g.pos,P.pos)>24)continue;g.state='search';g.last.copy(P.pos);g.t=0;g.route=null;g.detect=Math.max(g.detect,.6);}}}else S.bea
+@@@@END
+@@@@OLD
+t*(P.cr>.5?.95:1.8);if(S.beam>
+@@@@NEW
+t*(P.cr>.5?.55:P.sprinting?1.8:1.3);if(S.beam>
+@@@@END
+@@@@OLD
+.on=false;}
+ switch(S.st
+@@@@NEW
+.on=false;}
+ if(!S.key&&S.step<=2&&Math.hypot(P.pos.x+31.3,P.pos.z-4)<2.2&&S.t-(S.lockT||-99)>6){S.lockT=S.t;toast('Porta trancada. A chave está com o guarda');}
+ switch(S.st
+@@@@END
+@@@@OLD
+-cp',String(n));}catch(e
+@@@@NEW
+-cp',String(MSTART[n]||n));}catch(e
+@@@@END
+@@@@OLD
+ay);snap.cp=n;
+ if(n===4
+@@@@NEW
+ay);snap.cp=MSTART[n]||n;
+ if(n===4
+@@@@END
+@@@@OLD
+em a chave. Por trás, sem barulho.',tgt:()=>G
+@@@@NEW
+em a chave. Vem pela parede da oficina, agachado, por trás dele.',tgt:()=>G
+@@@@END
+@@@@OLD
+oficina',s:'Chegue por trás e aperte [E
+@@@@NEW
+oficina',s:'Ele tem a chave da porta. Chegue por trás, agachado, e aperte [E
+@@@@END
+@@@@OLD
+,-10,9]]}];
+const STEPS=
+@@@@NEW
+,-10,9]]}];
+const MSTART=[1,1,1,1,4,5,6,7,8,8,8];
+const STEPS=
+@@@@END
+@@@@OLD
+ngleTo(_c)<.2&&!blocked(s
+@@@@NEW
+ngleTo(_c)<.15&&!blocked(s
+@@@@END
+@@@@OLD
+ht(TA,{cx:-37,cz:21,rx:12,rz:6,per:11,ph:0
+@@@@NEW
+ht(TA,{cx:-36,cz:22,rx:10,rz:5,per:11,ph:0
+@@@@END
+@@@@OLD
+9ff,0,80,0.19,0.45,1);L.p
+@@@@NEW
+9ff,0,80,0.15,0.45,1);L.p
+@@@@END
