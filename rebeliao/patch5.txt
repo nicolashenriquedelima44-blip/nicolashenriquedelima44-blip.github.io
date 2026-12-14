@@ -1,0 +1,38 @@
+@@@@OLD
+&&P.onG){if(!tryMantle(m
+@@@@NEW
+&&P.onG){if(!dodge()&&!tryMantle(m
+@@@@END
+@@@@OLD
+if(!(P.act&&P.act.type==='mantle')&&!(P.act&&P.act.type==='ko')){P.pos.x+=
+@@@@NEW
+if(!(P.act&&(P.act.type==='mantle'||P.act.type==='ko'||P.act.type==='dodge'))){P.pos.x+=
+@@@@END
+@@@@OLD
+{prompt('E','Nocautear')
+@@@@NEW
+{prompt('E',ko.dazed>0?'Derrubar':'Nocautear')
+@@@@END
+@@@@OLD
+);P.vy=0;}}
+  if(act.typ
+@@@@NEW
+);P.vy=0;}}
+  if(act.type==='dodge'){const e=ease(k);P.pos.x=lerp(act.from.x,act.to.x,e);P.pos.z=lerp(act.from.z,act.to.z,e);collide(P.pos,.32,P.pos.y);}
+  if(act.typ
+@@@@END
+@@@@OLD
+suspicious';const dmg=P.wep==='knife'?(aw?34:60):(aw?12:22);if(S.t-(best.stunT||-9)>1.8){best.stun=aw?.28:(P.wep==='knife'?.55:.8);best.stunT=S.t;}addFury(5);SND.thud();fx(best.pos.x,1.3,best.pos.z,{c:0xffffff,size:.35,life:.12});hurtG(best,dmg,false,true);hitmark(false);}
+function 
+@@@@NEW
+suspicious';let dmg=knife?(heavy?46:26):(heavy?20:10);if(!aw)dmg*=1.8;
+ best.poise=(best.poise||0)+(heavy?2:1);best.flinch=.22;best.fdir=heavy?0:(P.combo===2?1:-1);
+ if(heavy){best.stun=Math.max(best.stun,1.4);best.dazed=1.4;}else best.stun=Math.max(best.stun,aw?.16:.6);
+ {const dx=best.pos.x-P.pos.x,dz=best.pos.z-P.pos.z,dd=Math.hypot(dx,dz)||1,kb=heavy?.65:.14;best.pos.x+=dx/dd*kb;best.pos.z+=dz/dd*kb;collide(best.pos,.34,0);}
+ addFury(heavy?8:4);SND.thud();if(heavy)tone(70,.25,.5,'sine',40);S.shake=Math.max(S.shake,heavy?.09:.04);fx(best.pos.x,1.45,best.pos.z,{c:0xffffff,size:heavy?.5:.3,life:.1});
+ hurtG(best,dmg,false,true);hitmark(heavy);
+ if(!downG(best)&&!(best.dazed>0)&&best.poise>=5){best.poise=0;best.stun=0;const dx=P.pos.x-best.pos.x,dz=P.pos.z-best.pos.z,dd=Math.hypot(dx,dz)||1;P.pos.x+=dx/dd*1;P.pos.z+=dz/dd*1;collide(P.pos,.32,P.pos.y);P.stag=.3;best.swing=.3;SND.thud();toast('O guarda te empurrou');}
+ if(heavy&&!downG(best)&&!S.finHint){S.finHint=true;toast('Atordoado! Use o botão de ação para derrubar');}}
+function dodge(){let th=null,bd=3.2;for(const g of GUARDS){if(downG(g)||g.state==='held'||!combatLike(g))continue;const d=d2(g.pos,P.pos);if(d<bd){bd=d;th=g;}}if(!th)return false;const dx=P.pos.x-th.pos.x,dz=P.pos.z-th.pos.z,dd=Math.hypot(dx,dz)||1,sd=(P.dgSide=-(P.dgSide||1));const ux=dx/dd,uz=dz/dd;P.act={type:'dodge',t:0,dur:.38,lock:1,from:P.pos.clone(),to:new V3(P.pos.x+ux*1.3-uz*sd*.9,P.pos.y,P.pos.z+uz*1.3+ux*sd*.9),face:Math.atan2(-dx,-dz)};P.st=Math.max(0,P.st-12);P.stT=S.t;SND.swish();return true;}
+function 
+@@@@END

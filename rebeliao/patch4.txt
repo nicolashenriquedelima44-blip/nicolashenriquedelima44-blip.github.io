@@ -1,0 +1,49 @@
+@@@@OLD
+awn(){const cp=S.cp;if(!cp)return;$('dead').hidden=true;P.dead=false;P.deadT=0;P.hp=100;P.st=100;P.act=null;P.vy=0;P.pos.copy(cp.pos);P.weps=Object.assign({},cp.weps);P.ammo={pistol:cp.ammo.pistol.slice(),smg:cp.ammo.smg.slice()};P.gren=cp.gren;P.band=cp.band;P.bag=cp.bag||0;P.kit=cp.kit||0;P.food=cp.food||0;P.arm=cp.arm||0;P.wep='';setWep(cp.wep);P.R.root.rotation.set(0,P.myaw,0);
+ for(let i=GUARDS.length-1;i>=0;i--){const g=GUARDS[i];if(g.wave||g.temp){scene.remove(g.R.root);clearInd(g);GUARDS.splice(i,1);continue;}if(downG(g))continue;g.state='patrol';g.detect=0;g.pos.copy(g.home);g.pi=0;g.stun=0;g.burst=0;g.R.root.rotation.set(0,g.yaw,0);}
+ if(S.step===4){for(const g of WS){scene.remove(g.R.root);clearInd(g);const i=GUARDS.indexOf(g);if(i>=0)GUARDS.splice(i,1);}setStep(4);}
+ if(S.step===7){D.t=0;D.wave=0;D.prep=0;}if(S.step===8)spawnChasers();if(S.step===9){for(const g of rbAlive())enterCombat(g,false,P.pos.clone());spawnReinf();}
+ for(const a of ALLY){a.down=false;a.hp=100;a.deathT=0;if(a.armed&&S.step===7)a.pos.copy(a.hold);}for(const p of PROJ)scene.remove(p.m);PROJ.length=0;S.beam=0;S.centelha=0;
+ S.mode='play';lock();}
+
+/* ------
+@@@@NEW
+awn(){const n=S.step||1,keep={deaths:S.deaths,kills:S.kills,kos:S.kos,alerts:S.alerts,t:S.t};$('dead').hidden=true;$('pause').hidden=true;resetWorld();if(n>1)applyProgress(n);else{P.pos.set(-51,0,38);setStep(1);}Object.assign(S,keep);S.rsT=S.t;S.mode='play';lock();last=performance.now();toast('Missão reiniciada');}
+
+/* ------
+@@@@END
+@@@@OLD
+t.assign(S,{crHint:false
+@@@@NEW
+t.assign(S,{finHint:false,dgHint:false,crHint:false
+@@@@END
+@@@@OLD
+,path:[[-29.6,6.8]],look:1.25
+@@@@NEW
+,path:[[-29.4,9.8],[-29.4,-1.6]],look:1.25
+@@@@END
+@@@@OLD
+ep(5);break;
+  case 7:def
+@@@@NEW
+ep(5);break;}
+ if(S.key&&ofDoorCol.on){ofDoor.rotation.y=1.6;ofDoorCol.on=false;}
+ switch(S.step){
+  case 7:def
+@@@@END
+@@@@OLD
+k)),0,0);}}
+ else if(hol
+@@@@NEW
+k)),0,0);}}
+ else if(!gun&&S.t-(P.comboT||-9)<1.3){R.aR.s.rotation.set(-1.25,0,-.25);R.aL.s.rotation.set(-1.25,0,.25);R.aR.e.rotation.x=R.aL.e.rotation.x=-1.9;}
+ else if(hol
+@@@@END
+@@@@OLD
+==='melee'){R.aR.s.rotation.set(lerp(-2.7,-.5,ease(k)),0,lerp(.5,-.3,k));R.aR.e.rotation.x=lerp(-1.2,-.1,k);R.spine.rotation.y=lerp(.45,-.35,k);}
+  else if(t=
+@@@@NEW
+==='melee'){const a=P.act,sd=a.side||-1,pk=k<.4?ease(k/.4):1-ease((k-.4)/.6)*.85;R.aR.s.rotation.set(-1.25,0,-.25);R.aL.s.rotation.set(-1.25,0,.25);R.aR.e.rotation.x=R.aL.e.rotation.x=-1.9;const A=sd<0?R.aR:R.aL;if(a.heavy){A.s.rotation.set(lerp(-1.25,-1.5,pk),0,lerp(sd<0?-.25:.25,sd<0?.95:-.95,pk));A.e.rotation.x=lerp(-1.9,-1.15,pk);R.spine.rotation.y=lerp(.5*sd,-.65*sd,pk);}else{A.s.rotation.set(lerp(-1.25,-1.62,pk),0,lerp(sd<0?-.25:.25,0,pk));A.e.rotation.x=lerp(-1.9,-.12,pk);R.spine.rotation.y=lerp(0,-.32*sd,pk);}R.spine.rotation.x+=.14*pk;}
+  else if(t==='dodge'){const dk=Math.sin(k*Math.PI);R.hips.position.y-=.3*dk;R.spine.rotation.x+=.45*dk;R.lL.h.rotation.x-=.9*dk;R.lR.h.rotation.x-=.5*dk;R.lL.k.rotation.x+=1.3*dk;R.lR.k.rotation.x+=1.1*dk;R.aR.s.rotation.set(-1.3,0,-.4);R.aL.s.rotation.set(-1.3,0,.4);R.aR.e.rotation.x=R.aL.e.rotation.x=-1.8;}
+  else if(t=
+@@@@END
