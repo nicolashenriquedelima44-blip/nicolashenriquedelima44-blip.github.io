@@ -56,11 +56,76 @@ kbd{display:inline-block;min-width:26px;padding:2px 6px;border:1px solid var(--l
 .seg button.on{background:#f4f6f9;color:#0a0e14;border-color:#fff}
 @media(max-width:560px){.keys{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<div id="menu" class="scr"><div class="card">
-  <h1 class="logo">REBELIÃO: 1945</h1>
+<style>
+.title{background:linear-gradient(90deg,rgba(5,8,12,.92) 0,rgba(5,8,12,.62) 32%,rgba(5,8,12,0) 58%),linear-gradient(0deg,rgba(5,8,12,.6),rgba(5,8,12,0) 32%)}
+.tcol{margin:auto 0;display:grid;max-width:440px}
+.title .logo{font:400 clamp(46px,8.4vw,92px)/.92 'Black Ops One',Impact,sans-serif;text-shadow:0 4px 28px rgba(0,0,0,.65)}
+.logo small{display:block;font-size:.52em;letter-spacing:.06em;margin-top:4px}
+.title .kick{margin:10px 0 0;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.mbtns{display:grid;gap:8px;margin-top:clamp(14px,3.2vh,28px);justify-items:start}
+.mbtn{width:min(300px,64vw);min-height:48px;text-align:left;padding:0 20px;font:500 18px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:rgba(10,14,20,.6);color:#f4f6f9;border:1px solid rgba(255,255,255,.2);border-radius:6px}
+.mbtn.go{background:var(--em);color:#160700;border-color:var(--em)}
+.mbtn:hover,.mbtn:focus-visible{border-color:#fff}
+.card.wide{max-width:820px;width:100%}
+.ctlw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:6px 0 18px}
+.phone{position:relative;width:min(54vw,calc((100vh - 140px)*2.16),520px);aspect-ratio:844/390;border:2px solid rgba(255,255,255,.35);border-radius:20px;background:linear-gradient(180deg,#1b2331,#0d1219);overflow:hidden;font:500 13px/1.15 Oswald,sans-serif;color:#e9edf2;text-transform:uppercase}
+.phone::before{content:"";position:absolute;left:42%;top:12%;bottom:6%;border-left:1px dashed rgba(255,255,255,.22)}
+.phone span{position:absolute;color:#aab4c1;font-size:12px;letter-spacing:.02em}
+.phone .zl{left:5%;top:30%}.phone .zr{left:46%;top:30%}
+.phone .jk{position:absolute;left:9%;bottom:10%;width:19%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.35)}
+.phone i{position:absolute;display:grid;place-items:center;font-style:normal;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;width:9%;aspect-ratio:1;font-size:13px;color:#fff}
+.phone .fi{right:3%;bottom:6%;width:12%;background:rgba(255,90,36,.4);border-color:#ff9a70}
+.phone .am{right:5%;bottom:33%}.phone .ju{right:16%;bottom:4%}.phone .cr{right:16%;bottom:24%}
+.phone .ex{right:3%;top:20%;width:26%;aspect-ratio:auto;height:12%;border-radius:8px}
+.phone .wp{right:3%;top:5%;width:14%;aspect-ratio:auto;height:11%;border-radius:6px}
+.phone .pz{left:50%;top:4%;margin-left:-4%;width:8%}
+.phone .ac{left:50%;bottom:24%;margin-left:-12%;width:24%;aspect-ratio:auto;height:12%;border-radius:20px;border-color:var(--em)}
+.phone .mi{left:3%;top:5%;width:30%;aspect-ratio:auto;height:9%;border-radius:6px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px;color:#d8dee6}
+.legend li{display:flex;gap:10px;align-items:baseline}
+.legend b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);font:600 13px/1 Oswald,sans-serif}
+#intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(3,5,8,.9);text-align:center;padding:24px}
+#intro[hidden]{display:none}
+#i1{font:500 clamp(14px,2vw,18px)/1.2 Oswald,sans-serif;color:var(--em);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px;animation:fin 1s both}
+#i2{font:700 clamp(26px,4.6vw,46px)/1.12 Oswald,sans-serif;margin:0;animation:fin 1.2s .7s both}
+#intro>span{position:absolute;bottom:max(16px,env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mute)}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.ctlw{grid-template-columns:minmax(0,1fr)}.phone{width:100%}}
+</style>
+<div id="menu" class="scr title"><div class="tcol">
+  <h1 class="logo">REBELIÃO<small>1945</small></h1>
   <p class="kick">Capítulo 1 · A Centelha no Escuro</p>
-  <p class="lede">Abril de 1945. Ao amanhecer, os guardas do campo de Kaltenbrück vão levar todos os prisioneiros numa marcha forçada. Eli decide que ninguém vai marchar: apagar os holofotes, libertar o Bloco C, romper o cerco na floresta e levar todos até os partisans.</p>
-  <ul class="keys">
+  <nav class="mbtns">
+    <button id="play" class="mbtn go" disabled>Carregando…</button>
+    <button id="cont" class="mbtn" hidden>Continuar</button>
+    <button id="bctl" class="mbtn">Controles</button>
+    <button id="bopt" class="mbtn">Opções</button>
+  </nav>
+  <p class="note" id="iosn" hidden>Tela cheia no iPhone: Compartilhar e depois Adicionar à Tela de Início.</p>
+  <p class="note" id="load"></p>
+</div></div>
+
+<div id="ctl" class="scr" hidden><div class="card wide">
+  <p class="big">Controles</p>
+  <div class="ctlw t">
+    <div class="phone" role="img" aria-label="Mapa dos controles na tela do celular deitado">
+      <span class="zl">Arraste:<br>andar</span><span class="zr">Arraste:<br>câmera</span>
+      <div class="jk"></div>
+      <i class="mi"></i><i class="pz">8</i><i class="wp">6</i><i class="ex">7</i><i class="ac">5</i>
+      <i class="fi">1</i><i class="am">2</i><i class="ju">3</i><i class="cr">4</i>
+    </div>
+    <ul class="legend">
+      <li><b>1</b>Atirar; com faca ou punhos, golpeia</li>
+      <li><b>2</b>Mira: liga e desliga</li>
+      <li><b>3</b>Pular e escalar caixas e muros</li>
+      <li><b>4</b>Agachar: fica mais difícil de ver</li>
+      <li><b>5</b>Ação: aparece para nocautear e interagir</li>
+      <li><b>6</b>Arma: toque para trocar</li>
+      <li><b>7</b>Granada, curar, bando e Centelha</li>
+      <li><b>8</b>Pausa</li>
+    </ul>
+  </div>
+  <ul class="keys k">
     <li><kbd>W A S D</kbd> mover</li>
     <li><kbd>Shift</kbd> correr</li>
     <li><kbd>C</kbd> agachar</li>
@@ -74,26 +139,23 @@ kbd{display:inline-block;min-width:26px;padding:2px 6px;border:1px solid var(--l
     <li><kbd>T</kbd> ordem do bando · <kbd>V</kbd> ombro</li>
     <li><kbd>M</kbd> som · <kbd>Esc</kbd> pausa</li>
   </ul>
-  <ul class="keys tkeys">
-    <li><kbd>Esquerda</kbd> arraste para andar; até a borda corre</li>
-    <li><kbd>Direita</kbd> arraste para girar a câmera</li>
-    <li><kbd>Atirar</kbd> segure; com faca, golpeia</li>
-    <li><kbd>Mira</kbd> liga e desliga a mira</li>
-    <li><kbd>Pulo</kbd> pula e escala caixas</li>
-    <li><kbd>Agachar</kbd> fica mais difícil de ver</li>
-    <li><kbd>Ação</kbd> aparece embaixo: nocautear e interagir</li>
-    <li><kbd>Armas</kbd> toque no ícone da arma, no canto</li>
-  </ul>
-  <div class="opt"><span>Uniforme dos guardas</span><div class="seg" id="gsty"><button data-v="misto">Misto</button><button data-v="campo">Campo</button><button data-v="inverno">Inverno</button><button data-v="sobretudo">Sobretudo</button><button data-v="camuflado">Camuflado</button></div></div>
-  <div class="row"><button id="play" class="go" disabled>Carregando o motor 3D…</button><button id="cont" class="ghost" hidden>Continuar</button></div>
-  <p class="note" id="iosn" hidden>Para jogar em tela cheia no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</p>
-  <p class="note" id="load"><span class="k">Funciona no celular e no computador. No computador, clique na tela durante o jogo para travar o mouse na câmera.</span><span class="t">Jogue com o celular deitado. Também funciona no computador, com teclado e mouse.</span></p>
+  <div class="row"><button id="ctlback" class="go">Voltar</button></div>
 </div></div>
+
+<div id="opt" class="scr" hidden><div class="card">
+  <p class="big">Opções</p>
+  <div class="opt"><span>Uniforme dos guardas</span><div class="seg" id="gsty"><button data-v="misto">Misto</button><button data-v="campo">Campo</button><button data-v="inverno">Inverno</button><button data-v="sobretudo">Sobretudo</button><button data-v="camuflado">Camuflado</button></div></div>
+  <div class="opt"><span>Legendas</span><div class="seg subsw"><button data-v="1">Ligadas</button><button data-v="0">Desligadas</button></div></div>
+  <div class="opt"><span>Som</span><div class="seg" id="sndsw"><button data-v="1">Ligado</button><button data-v="0">Desligado</button></div></div>
+  <div class="row"><button id="optback" class="go">Voltar</button></div>
+</div></div>
+
+<div id="intro" hidden><div><p id="i1">Abril de 1945 · Campo de Kaltenbrück</p><p id="i2">Ao amanhecer, a marcha forçada.<br>Esta noite, a revolta.</p></div><span>Toque para pular</span></div>
 
 <div id="pause" class="scr" hidden><div class="card">
   <p class="big">Pausado</p>
   <p class="lede" id="pobj"></p>
-  <div class="opt"><span>Legendas</span><div class="seg" id="subsw"><button data-v="1">Ligadas</button><button data-v="0">Desligadas</button></div></div>
+  <div class="opt"><span>Legendas</span><div class="seg subsw"><button data-v="1">Ligadas</button><button data-v="0">Desligadas</button></div></div>
   <div class="row"><button id="resume" class="go">Continuar</button><button id="retry" class="ghost">Voltar ao checkpoint</button><button id="quit" class="ghost">Menu</button></div>
   <p class="note"><span class="k">Clique em Continuar para travar o mouse de novo. Setas do teclado também giram a câmera.</span><span class="t">O jogo pausa sozinho quando você sai do app.</span></p>
 </div></div>
@@ -262,7 +324,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 6px;border:1px solid var(--l
 .touch #beam{top:30%}
 .touch .keys:not(.tkeys),.touch .k{display:none}
 html:not(.touch) .tkeys,html:not(.touch) .t{display:none}
-@media (max-height:500px){#menu .card{display:flex;flex-direction:column}#menu .card>*{order:3}#menu .logo{order:0}#menu .kick{order:1}#menu .row{order:2;margin-bottom:16px}.logo{font-size:38px}.lede{font-size:15px;margin-bottom:12px}.kick{margin:6px 0 10px}.keys{gap:5px 14px;margin-bottom:14px}.opt{margin-bottom:14px}}
+@media (max-height:500px){.title .logo{font-size:52px}.mbtn{min-height:44px;font-size:16px}.big{font-size:28px}.legend{font-size:13px;gap:5px}.lede{font-size:15px;margin-bottom:12px}.kick{margin:6px 0 10px}.keys{gap:5px 14px;margin-bottom:14px}.opt{margin-bottom:14px}}
 </style>
 <div id="touch" hidden>
   <div id="joy"><i></i></div>
@@ -292,27 +354,4 @@ const V3=THREE.Vector3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>1-(1-t)*(1-t);
 const d2=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-const angLerp=(a,b,t)=>{const d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*Math.min(1,t);};
-let seed=20451945;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-const _a=new V3(),_b=new V3(),_c=new V3(),_d=new V3(),_e=new V3();
-let touchMode=false,tmx=0,tmy=0;const TJ={id:null,ox:100,oy:300,x:0,y:0,mag:0},TL={id:null,lx:0,ly:0},TF={id:null,lx:0,ly:0};
-const coarse=matchMedia('(any-pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;const Q={pr:Math.min(window.devicePixelRatio||1,coarse?1.4:1.5),acc:0,n:0};
-
-renderer.setPixelRatio(Q.pr);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const cvs=renderer.domElement;$('stage').appendChild(cvs);
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x0c131d);
-scene.fog=new THREE.FogExp2(0x0f1724,0.019);
-const cam=new THREE.PerspectiveCamera(68,1,0.08,600);
-const mmc=$('mmc'),mctx=mmc.getContext('2d');
-function resize(){const w=window.innerWidth||800,h=window.innerHeight||600;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();const r=mmc.getBoundingClientRect();const k=Math.min(2,window.devicePixelRatio||1);mmc.width=Math.max(120,r.width*k|0);mmc.height=mmc.width;document.documentElement.style.setProperty('--ts',clamp(h/400,.7,1.1).toFixed(2));if(TJ.id===null){TJ.ox=Math.max(84,w*.13);TJ.oy=h-Math.max(92,h*.27);joyDraw();}}
-window.addEventListener('resize',resize);resize();
-
-/* ---------- textures ---------- */
-const maxAni=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-function tex(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=maxAni;return t;}
-function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
-const T={};
-T.snow=tex(512,512,(g,w,h)=>{g.fillStyle='#c4ccd6';g.fillRect(0,0,w,h);for(let i=0;i<34;i++){const x=rnd()*w,y=rnd()*h,r=20+rnd()*60;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(84,76,68,.32)');gr.addColorStop(1,'rgba(84,76,68,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r);}for(let i=0;i<26;i++){const x=rnd()*w,y=rnd()*h,a=rnd()*6.28;for(let k=0;k<9;k++){g.fillStyle='rgba(120,128,140,.22)';g.beginPath();g.ellipse(x+Math.cos(a)*k*12+(k%2?4:-4)*Math.sin(a),y+Math.sin(a)*k*12-(k%2?4:-4)*Math.cos(a),2.5,4,a,0,7);g.fill();}}for(let i=0;i<9000;i++){const v=165+rnd()*80|0;g.fillStyle=`rgba(${v},${v+6},${v+14},${.2+rnd()*.4})`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2);}},44,44);
-T.cobble=tex(25
+const angLerp=(a,b,t)=>{const d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2

@@ -16,7 +16,7 @@
 <body>
 <p id="m">Carregando Rebelião: 1945…</p>
 <script>
-Promise.all([1,2,3,4,5].map(i=>fetch('p'+i+'.txt?v=3').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}))).then(a=>{document.open();document.write(a.join(''));document.close();}).catch(()=>{document.getElementById('m').textContent='Não consegui carregar o jogo. Verifique a internet e recarregue.';});
+Promise.all([1,2,3,4,5].map(i=>fetch('p'+i+'.txt?v=4').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}))).then(a=>{document.open();document.write(a.join(''));document.close();}).catch(()=>{document.getElementById('m').textContent='Não consegui carregar o jogo. Verifique a internet e recarregue.';});
 </script>
 </body>
 </html>
