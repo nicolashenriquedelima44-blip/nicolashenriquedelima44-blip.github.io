@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rebelião 1945">
+<meta name="theme-color" content="#0a0e14">
+<title>Rebelião: 1945</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>html,body{margin:0;height:100%;background:#0a0e14;color:#eef1f5;font:16px system-ui,sans-serif}p{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}</style>
+</head>
+<body>
+<p id="m">Carregando Rebelião: 1945…</p>
+<script>
+Promise.all([1,2,3,4,5].map(i=>fetch('p'+i+'.txt?v=3').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}))).then(a=>{document.open();document.write(a.join(''));document.close();}).catch(()=>{document.getElementById('m').textContent='Não consegui carregar o jogo. Verifique a internet e recarregue.';});
+</script>
+</body>
+</html>
