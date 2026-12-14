@@ -1,0 +1,96 @@
+@@@@OLD
+indow.__rb={S,P,GUARDS,A
+@@@@NEW
+indow.__rb={TJ,S,P,GUARDS,A
+@@@@END
+@@@@OLD
+P.KeyC=true;});tb('t-gre
+@@@@NEW
+P.KeyC=true;if(TJ.auto){TJ.auto=false;joyDraw();}});tb('t-gre
+@@@@END
+@@@@OLD
+Id===TJ.id){TJ.id=null;TJ.x=TJ.y=TJ.mag=0;resize();}if(e.poi
+@@@@NEW
+Id===TJ.id){const go=e.type==='pointerup'&&!!TJ.lock&&S.mode==='play';TJ.id=null;TJ.x=TJ.y=TJ.mag=0;TJ.lock=false;TJ.ry=0;TJ.auto=go;resize();joyDraw();}if(e.poi
+@@@@END
+@@@@OLD
+.min(1,m/R);joyDraw();}e
+@@@@NEW
+.min(1,m/R);TJ.ry=dy;TJ.lock=dy<-100&&Math.abs(dx)<80;joyDraw();}e
+@@@@END
+@@@@OLD
+===null){TJ.id=e.pointer
+@@@@NEW
+===null){TJ.auto=false;TJ.lock=false;TJ.ry=0;TJ.id=e.pointer
+@@@@END
+@@@@OLD
+TJ.id!==null);}
+function
+@@@@NEW
+TJ.id!==null||!!TJ.auto);j.classList.toggle('auto',!!TJ.auto&&TJ.id===null);const L=$('jlock');L.style.transform=`translate(${TJ.ox.toFixed(0)}px,${(TJ.oy-112).toFixed(0)}px)`;L.classList.toggle('vis',(TJ.id!==null&&(TJ.ry||0)<-24)||(!!TJ.auto&&TJ.id===null));L.classList.toggle('on',!!TJ.lock||(!!TJ.auto&&TJ.id===null));}
+function
+@@@@END
+@@@@OLD
+ranslate(${(TJ.x*36).toFixed(0)}px,${(TJ.y*36).toFixe
+@@@@NEW
+ranslate(${(kx*36).toFixed(0)}px,${(ky*36).toFixe
+@@@@END
+@@@@OLD
+xed(0)}px)`;j.firstEleme
+@@@@NEW
+xed(0)}px)`;const kx=TJ.auto&&TJ.id===null?0:TJ.x,ky=TJ.auto&&TJ.id===null?-1:TJ.y;j.firstEleme
+@@@@END
+@@@@OLD
+play')return;S.mode='pau
+@@@@NEW
+play')return;TJ.auto=false;joyDraw();S.mode='pau
+@@@@END
+@@@@OLD
+.length=0;
+ lightsOn();S
+@@@@NEW
+.length=0;
+ TJ.auto=false;lightsOn();S
+@@@@END
+@@@@OLD
+x(0,P.st-dt*14);P.stT=S.t;
+@@@@NEW
+x(0,P.st-dt*(TJ.auto?7:14));P.stT=S.t;
+@@@@END
+@@@@OLD
+;tm=TJ.mag;}if((P.act&&P
+@@@@NEW
+;tm=TJ.mag;}else if(touchMode&&TJ.auto){ix=0;iz=1;tm=1;}if((P.act&&P
+@@@@END
+@@@@OLD
+dead)return;P.dead=true;
+@@@@NEW
+dead)return;TJ.auto=false;P.dead=true;
+@@@@END
+@@@@OLD
+"joy"><i></i></div>
+  <b
+@@@@NEW
+"joy"><i></i></div>
+  <div id="jlock"><svg viewBox="0 0 24 24"><path d="M6 12l6-6 6 6M6 18l6-6 6 6"/></svg></div>
+  <b
+@@@@END
+@@@@OLD
+{opacity:1}
+.touch #prom
+@@@@NEW
+{opacity:1}
+#joy.auto{border-color:rgba(255,140,100,.65)}#joy.auto i{background:rgba(255,90,36,.55)}
+#jlock{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(10,14,20,.4);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .12s,background .12s}
+#jlock svg{width:24px;height:24px;fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#jlock.vis{opacity:1}#jlock.on{background:rgba(255,90,36,.5);border-color:rgba(255,160,120,.95)}
+.touch #prom
+@@@@END
+@@@@OLD
+b>8</b>Pausa</li>
+    </
+@@@@NEW
+b>8</b>Pausa</li>
+      <li><b>▲</b>Empurre o analógico até a seta de cima e solte: corrida automática. Toque à esquerda para parar</li>
+    </
+@@@@END
