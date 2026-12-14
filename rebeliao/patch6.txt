@@ -1,0 +1,64 @@
+@@@@OLD
+1)<.25;
+ if(P.wep==='knife'&&behind&&!c
+@@@@NEW
+1)<.25;
+ if(knife&&behind&&!c
+@@@@END
+@@@@OLD
+z);if(d>bd||(dx*f+dz*fz)/(d||1)<.45)continue;best=g;bd=d;}
+ hear(P.pos,4,true);if(!best)return;const behind
+@@@@NEW
+z);if(d>bd||Math.abs(g.pos.y-P.pos.y)>1)continue;if((dx*f+dz*fz)/(d||1)<-.15)continue;best=g;bd=d;}
+ const face=best?Math.atan2(best.pos.x-P.pos.x,best.pos.z-P.pos.z):S.yaw;P.meleeCd=heavy?.55:.3;P.act={type:'melee',t:0,dur:heavy?.44:.28,face,side:P.combo===2?1:-1,heavy};SND.swish();hear(P.pos,4,true);if(!best)return;
+ if(bd>1.05){const k=Math.min(.55,bd-1.0)/bd;P.pos.x+=(best.pos.x-P.pos.x)*k;P.pos.z+=(best.pos.z-P.pos.z)*k;collide(P.pos,.32,P.pos.y);bd-=Math.min(.55,bd-1.0);}
+ const behind
+@@@@END
+@@@@OLD
+t=null,bd=2.1;for(const g
+@@@@NEW
+t=null,bd=2.7;for(const g
+@@@@END
+@@@@OLD
+dead)return;P.meleeCd=.5;P.act={type:'melee',t:0,dur:.36,face:S.yaw};SND.swish();const f=Math
+@@@@NEW
+dead)return;if(S.t-(P.comboT||-9)>.8)P.combo=0;P.combo=(P.combo||0)%3+1;P.comboT=S.t;const heavy=P.combo===3,knife=P.wep==='knife';
+ const f=Math
+@@@@END
+@@@@OLD
+ate==='held'||combatLike(g))continue;const d=d2(g.pos,P.pos);if(d>bd||Ma
+@@@@NEW
+ate==='held')continue;const d=d2(g.pos,P.pos);if(g.dazed>0&&g.kind!=='mg'&&d<2.3&&Math.abs(P.pos.y-g.pos.y)<.8){best=g;bd=d;continue;}if(combatLike(g))continue;if(d>bd||Ma
+@@@@END
+@@@@OLD
+1&&g.mel<=0)g.wind=.42;}
+    if(g.s
+@@@@NEW
+1&&g.mel<=0){g.wind=.42;if(!S.dgHint){S.dgHint=true;toast('Ele vai bater! Esquive com o botão de pulo');}}}
+    if(g.s
+@@@@END
+@@@@OLD
+:g.crouch});R.root.posit
+@@@@NEW
+:g.crouch});const fk=g.flinch/.22;R.spine.rotation.x-=.45*fk;R.spine.rotation.y+=.35*fk*(g.fdir||0);if(g.dazed>0){R.spine.rotation.z=Math.sin(S.wt*7)*.14;R.spine.rotation.x+=.18;R.aR.s.rotation.set(-.2,0,-.25);R.aL.s.rotation.set(-.2,0,.25);R.lL.k.rotation.x+=.35;R.lR.k.rotation.x+=.35;R.hips.position.y-=.08;}R.root.posit
+@@@@END
+@@@@OLD
+g||0)-dt);g.t+=dt;if(g.stun>0){g.stun-=dt;g.spd=0;animRig(
+@@@@NEW
+g||0)-dt);g.dazed=Math.max(0,(g.dazed||0)-dt);g.flinch=Math.max(0,(g.flinch||0)-dt);g.poise=Math.max(0,(g.poise||0)-dt*1.1);g.t+=dt;if(g.stun>0){g.stun-=dt;g.spd=0;g.wind=0;animRig(
+@@@@END
+@@@@OLD
+|P.dead||S.t<2.5)return 
+@@@@NEW
+|P.dead||S.t<2.5||S.t-(S.rsT||-99)<2.5)return 
+@@@@END
+@@@@OLD
+ class="go">Tentar de novo</button><b
+@@@@NEW
+ class="go">Reiniciar missão</button><b
+@@@@END
+@@@@OLD
+ass="ghost">Voltar ao checkpoint</button><bu
+@@@@NEW
+ass="ghost">Reiniciar missão</button><bu
+@@@@END
