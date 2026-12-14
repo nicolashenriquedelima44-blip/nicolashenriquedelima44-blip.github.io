@@ -16,7 +16,7 @@
 <body>
 <p id="m">Carregando Rebelião: 1945…</p>
 <script>
-Promise.all([1,2,3,4,5].map(i=>fetch('p'+i+'.txt?v=4').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})).concat(['patch.txt','patch2.txt','patch3.txt'].map(f=>fetch(f,{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>'')))).then(a=>{let h=a.slice(0,5).join('');for(const b of a.slice(5).join('').split('\n@@@@END\n')){if(b.slice(0,8)!=='@@@@OLD\n')continue;const k=b.indexOf('\n@@@@NEW\n');if(k<0)continue;const o=b.slice(8,k),n=b.slice(k+9),i=h.indexOf(o);if(i>=0)h=h.slice(0,i)+n+h.slice(i+o.length);}document.open();document.write(h);document.close();}).catch(()=>{document.getElementById('m').textContent='Não consegui carregar o jogo. Verifique a internet e recarregue.';});
+Promise.all([1,2,3,4,5].map(i=>fetch('p'+i+'.txt?v=4').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})).concat(['patch.txt','patch2.txt','patch3.txt','patch4.txt','patch5.txt','patch6.txt'].map(f=>fetch(f,{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>'')))).then(a=>{let h=a.slice(0,5).join('');for(const b of a.slice(5).join('').split('\n@@@@END\n')){if(b.slice(0,8)!=='@@@@OLD\n')continue;const k=b.indexOf('\n@@@@NEW\n');if(k<0)continue;const o=b.slice(8,k),n=b.slice(k+9),i=h.indexOf(o);if(i>=0)h=h.slice(0,i)+n+h.slice(i+o.length);}document.open();document.write(h);document.close();}).catch(()=>{document.getElementById('m').textContent='Não consegui carregar o jogo. Verifique a internet e recarregue.';});
 </script>
 </body>
 </html>
