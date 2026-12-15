@@ -1,0 +1,43 @@
+@@@@OLD
+ition.z+fz);}
+function a
+@@@@NEW
+ition.z+fz);
+ // too close to the head: hide Eli instead of showing the inside of the model
+ if(S.mode==='play'||S.mode==='intro'){const v=P.dead||L*C.ct>.62;if(P.R.root.visible!==v)P.R.root.visible=v;}}
+function a
+@@@@END
+@@@@OLD
+.on||c.noCam)continue;const h=rayBox(px,py,pz,dx,dy,dz,c,1);if(h>=0&&h<t)t=h;}t=Math.max(.1,t-.12/L);
+ const sh=S.shake;cam.position.set(px+dx*t+(rnd()-.5)*sh*.3,Math.max(.25,py+dy*t)+(rnd()-.5)*sh*.3,pz+dz*t+(rnd()-.5)*sh*.3);S.shake=Ma
+@@@@NEW
+.on||c.noCam||c.maxX<px-ll||c.minX>px+ll||c.maxZ<pz-ll||c.minZ>pz+ll)continue;const h=rayBox(px,py,pz,rx*sg*ll,0,rz*sg*ll,c,1);if(h>=0&&h<hl)hl=h;}sxa=Math.min(sxa,Math.max(0,hl*ll-.34));}
+ C.sx=C.sx===undefined?sxa:lerp(C.sx,sxa,e(sxa<C.sx?16:5));const Sx2=C.sx*Math.sign(Sx||1);
+ const dx=-fx_*D+rx*Sx2,dy=-fy*D+U,dz=-fz*D+rz*Sx2,L=Math.hypot(dx,dy,dz);
+ // collision: three rays (centre and both edges of the lens) so corners do not clip; only nearby boxes are tested
+ let t=1;const bx0=Math.min(px,px+dx)-.6,bx1=Math.max(px,px+dx)+.6,bz0=Math.min(pz,pz+dz)-.6,bz1=Math.max(pz,pz+dz)+.6;
+ for(const c of COL){if(!c.on||c.noCam||c.maxX<bx0||c.minX>bx1||c.maxZ<bz0||c.minZ>bz1)continue;for(let o=-1;o<=1;o++){const ox=rx*o*.16,oz=rz*o*.16,h=rayBox(px,py,pz,dx+ox,dy,dz+oz,c,1);if(h>=0&&h<t)t=h;}}
+ t=Math.max(.1,t-.14/L);C.ct=C.ct===undefined||t<C.ct-.22?t:lerp(C.ct,t,e(t<C.ct?20:4));
+ const sh=S.shake,st=S.t*1.7,ox=(Math.sin(st*24.1)+Math.sin(st*15.7))*.5*sh*.24,oy=(Math.sin(st*21.3)+Math.sin(st*11.9))*.5*sh*.24,oz=Math.sin(st*18.7)*sh*.16;
+ cam.position.set(px+dx*C.ct+ox,Math.max(.25,py+dy*C.ct)+oy,pz+dz*C.ct+oz);S.shake=Ma
+@@@@END
+@@@@OLD
+peed/4.5):0)-(P.land||0)*.22,pz=P.pos.z;const wx=px-fx_*D+rx*Sx,wy=py-fy*D+U,wz=pz-fz*D+rz*Sx;const dx=wx-px,dy=wy-py,dz=wz-pz,L=Math.hypot(dx,dy,dz);let t=1;for(const
+@@@@NEW
+peed/4.5):0),pz=P.pos.z;
+ // shoulder offset shrinks when a wall is right beside Eli, so hugging walls does not slam the camera in
+ let sxa=Math.abs(Sx);if(sxa>.05){const sg=Math.sign(Sx),ll=sxa+.42;let hl=1;for(const
+@@@@END
+@@@@OLD
+9*P.deadT:0)+(P.onG?Math
+@@@@NEW
+9*P.deadT:0)-(P.land||0)*.22;C.py=C.py===undefined||Math.abs(C.py-pyT)>2?pyT:lerp(C.py,pyT,e(16));
+ const px=P.pos.x,py=C.py+(P.onG?Math
+@@@@END
+@@@@OLD
+w);
+ const px=P.pos.x,py=P.pos.y+1.5
+@@@@NEW
+w);
+ const pyT=P.pos.y+1.5
+@@@@END
