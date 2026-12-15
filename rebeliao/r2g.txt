@@ -1,0 +1,16 @@
+@@@@OLD
+guardStyle;
+function makeRig(kind,o={}){const eli=kind==='eli',pr=kind==='prisoner',off=kind==='officer',par=kind==='partisan',gd=kind==='guard';const st=gd?(GSTY[o.style]||GSTY.campo):null;
+ const P=eli?{r:.05,th:.46,sh:.46,up:.3,fo:.29,ch:.52,hip:.97,head:.165,sx:.145,lx:.088}:{r:pr?.058:.07,th:.44,sh:.44,up:.29,fo:.27,ch:.5,hip:.93,head:.12,sx:pr?.22:.24,lx:.11};
+ let mT,mL,mH,mF,mHand;
+ if(eli){mT=mL=MAT.pris;mH=mF=mHand=MAT.stick;}else if(pr){mT=o.coat?MAT.coatP:MAT.pris;mL=MAT.pris;mH=MAT.skin;mF=MAT.wrap;mHand=MAT.skin;}else if(par){mT=MAT.coatPar;mL=MAT.pants;mH=MAT.skin;mF=MAT.boot;mHand=MAT.skin;}else if(off){mT=mL=MAT.coat;mH=MAT.skin;mF=MAT.boot;mHand=MAT.skin;}else{mT=sm(st.coat);mL=sm(st.pants);mH=MAT.skin;mF=MAT.boot;mHand=st.glove?sm(st.glove):MAT.skin;}
+ const meshes=[],shadowed=[];const M=(g,m,sh=true)=>{const me=new THREE.Mesh(g,m);me.castShadow=sh;meshes.push(me);if(sh)shadowed.push(me);return me;};
+ const box=(w,h,d,m,x,y,z,p)=>{const me=M(new THREE.BoxGeometry(w,h,d),m,false);me.position.set(x,y,z);p.add(me);return me;};
+ const root=new THREE.Group(),hips=new THREE.Group();hips.position.y=P.hip;root.add(hips);const spine=new THREE.Group();hips.add(spine);const hy=P.ch+P.head+.08;
+ if(eli){const t=M(cyl(.1,.114,P.ch+.04),mT);t.position.y=P.ch/2-.02;spine.add(t);const wb=M(cyl(.118,.12,.07),MAT.prisDark,false);spine.add(wb);const col=M(cyl(.06,.085,.07),MAT.prisDark,false);col.position.y=P.ch+.01;spine.add(col);const pv=M(sph(.105),mL);pv.scale.set(1,.72,.88);hips.add(pv);const n=M(cyl(.034,.034,.12),MAT.stick);n.position.y=P.ch+.06;spine.add(n);}
+ else{const tw=pr?.36:.4,td=pr?.22:.24;const t=M(new THREE.BoxGeometry(tw,P.ch+.08,td),mT);t.position.y=P.ch/2;spine.add(t);
+
+@@@@NEW
+guardStyle;
+
+@@@@END
