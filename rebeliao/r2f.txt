@@ -1,0 +1,13 @@
+@@@@OLD
+;return g;}
+function animRig(R,dt,a){const P=R.P,sp=a.spd||0;R.phase+=dt*sp*(sp>4.6?1.9:2.3);const amp=Math.min(1,sp/4.2)*(sp>4.6?.95:.75)*(1-(a.crouch||0)*.35);const s=Math.sin(R.phase),c=Math.cos(R.phase),cr=a.crouch||0;
+ R.t=(R.t||0)+dt;const br=Math.sin(R.t*1.8)*.022*(1-Math.min(1,sp/2)),ai=a.aim>0.01?0:1;R.hips.position.y=P.hip-cr*.36+Math.abs(c)*.045*amp;R.hips.rotation.y=s*amp*.13*ai;R.spine.rotation.set(cr*.42+(sp>4.6?.22:.05*amp)+(a.lean||0)+br,-s*amp*.19*ai,0);
+ R.lL.h.rotation.set(-s*amp*.85-cr*1.0,0,0);R.lR.h.rotation.set(s*amp*.85-cr*1.0,0,0);R.lL.k.rotation.x=Math.max(0,-c)*amp*1.25+cr*1.7;R.lR.k.rotation.x=Math.max(0,c)*amp*1.25+cr*1.7;
+ if(a.aim>0.01){const ax=-Math.PI/2-(a.pitch||0)-R.spine.rotation.x;R.aR.s.rotation.set(ax,0,a.two?.14:.06);R.aR.e.rotation.x=-.06;if(a.two){R.aL.s.rotation.set(ax+.3,0,-.66);R.aL.e.rotation.x=-.6;}else{R.aL.s.rotation.set(s*amp*.6,0,.08);R.aL.e.rotation.x=-.35;}}
+ else{const sw=br*2;R.aR.s.rotation.set(-s*amp*.9-sw,0,-.09);R.aL.s.rotation.set(s*amp*.9-sw,0,.09);R.aR.e.rotation.x=-.25-amp*(sp>4.6?1.1:.55)-Math.max(0,s)*amp*.25;R.aL.e.rotation.x=-.25-amp*(sp>4.6?1.1:.55)-Math.max(0,-s)*amp*.25;}}
+
+function ani
+@@@@NEW
+;return g;}
+function ani
+@@@@END
