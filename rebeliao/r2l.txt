@@ -1,0 +1,16 @@
+@@@@OLD
+on(),e=new THREE.Euler(),s=new V3(1,1,1);let k=0;
+
+@@@@NEW
+on(),e=new THREE.Euler(),s=new V3(1,1,1);let k=0;
+ for(const[x,z]of spots){const yr=rnd()*Math.PI;for(let i=0;i<3;i++){e.set(.62,yr+i*2.094,0,'YXZ');q.setFromEuler(e);m.compose(new V3(x,.62,z),q,s);im.setMatrixAt(k++,m);}}im.castShadow=true;im.receiveShadow=true;scene.add(im);}
+// railway spur outside the east fence, a freight wagon and telegraph poles
+{const RX=68,z0=-52,z1=74,L=z1-z0;const n=Math.floor(L/.68);const sl=new THREE.InstancedMesh(new THREE.BoxGeometry(2.5,.13,.26),MAT.sleeper,n);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new V3(1,1,1);for(let i=0;i<n;i++){q.setFromAxisAngle(new V3(0,1,0),(rnd()-.5)*.05);m.compose(new V3(RX+(rnd()-.5)*.06,.06,z0+i*.68),q,s);sl.setMatrixAt(i,m);}sl.receiveShadow=true;scene.add(sl);
+ for(const sd of[-.72,.72]){const r=bm(.09,.13,L,MAT.steel);r.position.set(RX+sd,.19,z0+L/2);r.castShadow=false;scene.add(r);}
+ const ballast=new THREE.Mesh(new THREE.PlaneGeometry(3.4,L),std(0x6f6a66,{roughness:1}));ballast.rotation.x=-Math.PI/2;ballast.position.set(RX,.018,z0+L/2);ballast.receiveShadow=true;scene.add(ballast);
+ const wagon=(wz,c)=>{const grp=new THREE.Group();const parts={};const P_=(geo,mat,x,y,z,rx=0,rz=0)=>{const me=new THREE.Mesh(geo,mat);me.position.set(x,y,z);me.rotation.set(rx,0,rz);(parts[mat.uuid]=parts[mat.uuid]||{mat,list:[]}).list.push(me);};
+  const body=std(c,{map:T.wood2,roughness:.9});P_(new THREE.BoxGeometry(2.8,2.5,8.6),body,0,2.25,0);P_(new THREE.BoxGeometry(3.0,.18,8.9),MAT.roof,0,3.58,0);P_(new THREE.BoxGeometry(2.6,.25,8.9),MAT.dark,0,.92,0);
+  P_(new THREE.BoxGeometry(.06,2.1,2.2),std(0x3b2a20,{roughness:.9}),1.43,2.1,0);P_(new THREE.BoxGeometry(.06,2.1,2.2),std(0x3b2a20,{roughness:.9}),-1.43,2.1,0);
+  for(const z of[-3.1,-1.9,1.9,3.1])for(const x of[-1.15,1.15])P_(new THREE.CylinderGeometry(.44,.44,.14,14),MAT.steel,x,.46,z,0,Math.PI/2);
+
+@@@@END
