@@ -1,0 +1,64 @@
+@@@@OLD
+eturn false;const dx=P.p
+@@@@NEW
+eturn false;
+ if(th.wind>0&&th.wind<.36){th.wind=0;th.mel=1.7;th.stun=Math.max(th.stun,1.1);th.open=1.5;S.slow=.6;S.shake=Math.max(S.shake,.05);tone(880,.1,.12,'sine',1400);toast('Esquiva perfeita! Contra-ataque agora',0,2);}const dx=P.p
+@@@@END
+@@@@OLD
+itmark(heavy);
+ if(!downG(
+@@@@NEW
+itmark(heavy||ctr);S.hs=heavy||ctr?.09:.045;
+ if(!downG(
+@@@@END
+@@@@OLD
+w)dmg*=1.8;
+ best.poise=
+@@@@NEW
+w)dmg*=1.8;
+ if(aw&&!heavy&&!(best.stun>0)&&!(best.open>0)&&best.kind!=='mg'&&(best.poise||0)>=1){const fc=((P.pos.x-best.pos.x)*Math.sin(best.yaw)+(P.pos.z-best.pos.z)*Math.cos(best.yaw))/(bd||1);if(fc>.5&&rnd()<.25){tone(950,.06,.15,'square',520);fx(best.pos.x,1.35,best.pos.z,{c:0xffe0a0,size:.25,life:.08});P.stag=.2;best.wind=.4;best.poise=0;S.hs=.05;if(!S.blHint){S.blHint=true;toast('Ele defendeu! Esquive o golpe e contra-ataque',0,2);}return;}}
+ const ctr=best.open>0;if(ctr){dmg*=2.2;best.open=0;best.stun=Math.max(best.stun,1.5);best.dazed=1.6;S.slow=Math.max(S.slow||0,.25);if(!S.ctHint){S.ctHint=true;toast('Contra-ataque! Agora derrube ele',0,2);}}
+ best.poise=
+@@@@END
+@@@@OLD
+d-=Math.min(.55,bd-1.0);}
+ 
+@@@@NEW
+d-=Math.min(lu,bd-1.0);}
+ 
+@@@@END
+@@@@OLD
+1.05){const k=Math.min(.55,bd-1.0)/bd;
+@@@@NEW
+1.05){const lu=best.open>0?1.9:.55,k=Math.min(lu,bd-1.0)/bd;
+@@@@END
+@@@@OLD
+t(dx,dz);if(d>bd||Math.a
+@@@@NEW
+t(dx,dz);if(g.open>0&&d<3.8&&d<bd+1.1&&Math.abs(g.pos.y-P.pos.y)<1){best=g;bd=d;continue;}if(d>bd||Math.a
+@@@@END
+@@@@OLD
+egaram.');}
+function die(why){if(P.dead)return;TJ.auto=false;P.dead=true;P.deadT=0;P.hp=0;S.deaths++;$('dwhy').textContent=why;setTimeout(()=>{if(P.dead&&S.mode==='play'){S.mode='dead';unlock();$('dead').hidden=false;}},1400);}
+function fail(why){die(why);}
+function koT
+@@@@NEW
+egaram.');}
+function koT
+@@@@END
+@@@@OLD
+(p,80);}
+
+/* ---------- player ---------- */
+function 
+@@@@NEW
+(p,80);}
+
+/* ---------- combat: damage, melee, dodge, guns ---------- */
+function 
+@@@@END
+@@@@OLD
+.pz=g.pos.z;animRig(R,dt,{spd:g.spd,crouch:g.crouch,aim:combatL
+@@@@NEW
+.pz=g.pos.z;g.crA=lerp(g.crA??g.crouch,g.crouch,Math.min(1,dt*6));animRig(R,dt,{spd:g.spd,crouch:g.crA,aim:combatL
+@@@@END
