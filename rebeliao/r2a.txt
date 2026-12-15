@@ -1,0 +1,73 @@
+@@@@OLD
+'play';i++){S.centelha=Math.max(0,S.centelha-dt);const w=S.centelha>0?dt*.35:dt;S.wt+=w;ste
+@@@@NEW
+'play';i++){const w=worldDt(dt);S.wt+=w;ste
+@@@@END
+@@@@OLD
+.wt);updSnow(dt);updFx(d
+@@@@NEW
+.wt);updSnow(dt);updProps(dt);updFx(d
+@@@@END
+@@@@OLD
+intensity=0;S.centelha=Math.max(0,S.centelha-dt);const wdt=S.centelha>0?dt*.35:dt;S.wt+=wdt;s
+@@@@NEW
+intensity=0;const wdt=worldDt(dt);S.wt+=wdt;s
+@@@@END
+@@@@OLD
+,g.yaw);}}}
+function stepPlay(dt,wdt){S.t+=dt;updA
+@@@@NEW
+,g.yaw);}}}
+function worldDt(dt){S.centelha=Math.max(0,S.centelha-dt);S.slow=Math.max(0,(S.slow||0)-dt);let w=(S.centelha>0||S.slow>0)?dt*.35:dt;if(S.hs>0){S.hs-=dt;w*=.06;}return w;}
+function stepPlay(dt,wdt){S.alertT=Math.max(0,(S.alertT||0)-dt);S.t+=dt;updA
+@@@@END
+@@@@OLD
+ate!=='held'){const d=d2
+@@@@NEW
+ate!=='held'&&g.pos!==tp){const d=d2
+@@@@END
+@@@@OLD
+h.sin(S.yaw);for(const g
+@@@@NEW
+h.sin(S.yaw),st_=STEPS[S.step],tp=st_&&st_.tgt?st_.tgt():null;for(const g
+@@@@END
+@@@@OLD
+md;}else if(P.cr>.5){lab
+@@@@NEW
+md;}else if(S.alertT>0){lab='Campo em alerta';cls='y';p=S.alertT/60;}else if(P.cr>.5){lab
+@@@@END
+@@@@OLD
+d.className=cb?'cb':'';i
+@@@@NEW
+d.className=gd.wind>0?'cb atk':cb?'cb':'';i
+@@@@END
+@@@@OLD
+v=new V3();
+function upd
+@@@@NEW
+v=new V3();
+{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),d=g.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}g.putImageData(d,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`);}
+function upd
+@@@@END
+@@@@OLD
+t.assign(S,{finHint:fals
+@@@@NEW
+t.assign(S,{alertT:0,slow:0,hs:0,blHint:false,ctHint:false,finHint:fals
+@@@@END
+@@@@OLD
+pos,7,true);}}
+ if(P.act
+@@@@NEW
+pos,7,true);else if(P.cr<.5&&P.speed>3)hear(P.pos,3.2,true);}}
+ if(P.act
+@@@@END
+@@@@OLD
+?.03:.05);}
+function try
+@@@@NEW
+?.03:.05);}
+/* ---------- player ---------- */
+function die(why){if(P.dead)return;TJ.auto=false;P.dead=true;P.deadT=0;P.hp=0;S.deaths++;$('dwhy').textContent=why;setTimeout(()=>{if(P.dead&&S.mode==='play'){S.mode='dead';unlock();$('dead').hidden=false;}},1400);}
+function fail(why){die(why);}
+function try
+@@@@END
