@@ -1,0 +1,13 @@
+@@@@OLD
+guardStyle;
+  if(pr){const wr=M(cyl(P.r*1.05,P.r*1.05,.12),MAT.wrap,false);wr.position.y=-P.sh+.06;k.add(wr);}
+  const ft=M(eli?new THREE.SphereGeometry(.075,10,8):new THREE.BoxGeometry(.12,.1,.26),mF);ft.position.set(0,-P.sh-(eli?0:.02),.06);if(eli)ft.scale.set(.95,.62,1.6);k.add(ft);return{h,k};};
+ const R={root,hips,spine,head:hd,aR:arm(-1),aL:arm(1),lR:leg(-1),lL:leg(1),P,phase:rnd()*6,meshes,shadowed,shOn:true};R.handR=R.aR.h;
+ if(eli||o.band){const bd=M(cyl(P.r*(eli?1.62:1.25),P.r*(eli?1.62:1.25),.07),MAT.rebel,false);bd.position.y=-P.up*.42;R.aL.s.add(bd);const tail=M(new THREE.BoxGeometry(.015,.15,.05),MAT.rebel,false);tail.position.set(.08,-P.up*.5,-.02);tail.rotation.z=.4;R.aL.s.add(tail);}
+ if(eli){for(const me of meshes.slice()){if(me.material===MAT.rebel||me.material===MAT.prisDark)continue;const pa=me.geometry.parameters||{},rad=pa.radiusTop||pa.radius||.05,gt=me.geometry.type;const k=gt==='SphereGeometry'?(rad>.1?1.07:1.12):(rad>.07?1.08:1.16);const o2=new THREE.Mesh(me.geometry,MAT.outline);o2.scale.set(k,gt==='CylinderGeometry'?1.01:k,k);me.add(o2);}}
+ return R;}
+
+@@@@NEW
+guardStyle;
+
+@@@@END
