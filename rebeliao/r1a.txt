@@ -1,0 +1,40 @@
+@@@@OLD
+tContent=lb;}
+if(coarse)se
+@@@@NEW
+tContent=lb;
+ const fw=gun?'gun':P.wep==='knife'?'knife':'fist';if(H.fw!==fw){H.fw=fw;for(const k of['gun','knife','fist'])$('fi-'+k).style.display=k===fw?'':'none';}
+ const cs=!gun&&S.t-(P.comboT||-9)<.8?(P.combo||0):0;if(H.cs!==cs){H.cs=cs;$('t-cmb').classList.toggle('on',cs>0);const d=$('t-cmb').children;for(let i=0;i<3;i++)d[i].classList.toggle('on',i<cs);}
+ const th=nearThreat(3.2),jb=$('t-jump');jb.classList.toggle('dg',!!th);jb.classList.toggle('hot',!!(th&&th.wind>0));
+ const ta=$('t-act');ta.classList.toggle('ko',!ta.hidden&&/Nocautear|Derrubar/.test($('t-actl').textContent));}
+for(const b of document.querySelectorAll('#touch .tb')){const up=()=>b.classList.remove('pr');b.addEventListener('pointerdown',()=>{b.classList.add('pr');try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}},{passive:true});for(const ev of['pointerup','pointercancel','pointerleave','lostpointercapture'])b.addEventListener(ev,up,{passive:true});}
+if(coarse)se
+@@@@END
+@@@@OLD
+nst mm=$('mm');if(on)$('tl').appendChild(mm);else $('hud').appendChild(mm);if(on&&Q.pr>
+@@@@NEW
+nst mm=$('mmw'),cu=$('cut');if(on){$('tl').prepend(mm);$('tlc').appendChild(cu);}else{$('hud').appendChild(mm);$('hud').appendChild(cu);}if(on&&Q.pr>
+@@@@END
+@@@@OLD
+nFrame(frame);const raw=
+@@@@NEW
+nFrame(frame);tickToast();const raw=
+@@@@END
+@@@@OLD
+(p[0],p[1]);g.rotate(Math.PI/4);const z=W_/30;g.fillStyle
+@@@@NEW
+(p[0],p[1]);if(dd<=r0-6){g.beginPath();g.arc(0,0,W_/28+(S.wt*14%1)*W_/18,0,7);g.strokeStyle=`rgba(255,90,36,${1-(S.wt*14%1)})`;g.lineWidth=Math.max(1,W_/110);g.stroke();}g.rotate(Math.PI/4);const z=W_/26;g.fillStyle
+@@@@END
+@@@@OLD
+.restore();
+ const s=STE
+@@@@NEW
+.restore();
+ if(H.st==='r'||H.st==='o'||H.st==='b'){g.beginPath();g.arc(0,0,r0,0,7);g.lineWidth=Math.max(2,W_/45);g.strokeStyle=H.st==='r'?`rgba(255,59,42,${.65+.35*Math.sin(S.wt*9)})`:H.st==='o'?'rgba(255,150,80,.85)':'rgba(220,232,255,.8)';g.stroke();}
+ const s=STE
+@@@@END
+@@@@OLD
+nst s_=W_/40;g.beginPath
+@@@@NEW
+nst s_=W_/40*(combatLike(gd)?1.25:1);g.beginPath
+@@@@END
