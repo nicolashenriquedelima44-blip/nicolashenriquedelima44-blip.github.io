@@ -1,0 +1,25 @@
+@@@@OLD
+,cy+1.1,cz]);});im.castShadow=true;scene.add(im);
+
+@@@@NEW
+,cy+1.1,cz]);});im.castShadow=true;scene.add(im);
+ const mk=(n,tex,size,base)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));const p=new THREE.Points(g,new THREE.PointsMaterial({map:tex,size,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));p.frustumCulled=false;scene.add(p);return{p,n,age:Float32Array.from({length:n},(_,i)=>i/n*base),base};};
+ PROPS.smoke=Object.assign(mk(70,T.smoke,2.6,7),{src});PROPS.emb=Object.assign(mk(36,T.glow,.16,1.6),{src:FIRES.map(f=>[f.x,1.2,f.z])});}
+function updProps(dt){
+ for(const S_ of[PROPS.smoke,PROPS.emb]){if(!S_||!S_.src.length)continue;const pa=S_.p.geometry.attributes.position,ca=S_.p.geometry.attributes.color,a=pa.array,c=ca.array,sm=S_===PROPS.smoke;
+  for(let i=0;i<S_.n;i++){let t=S_.age[i]+=dt;if(t>S_.base){t=S_.age[i]-=S_.base;}const s=S_.src[i%S_.src.length],k=t/S_.base,f=Math.sin(Math.PI*k);
+   if(sm){a[i*3]=s[0]+t*.42+Math.sin(t*1.1+i)*.25;a[i*3+1]=s[1]+t*.75;a[i*3+2]=s[2]+t*.16+Math.cos(t*.9+i)*.2;const v=.16*f;c[i*3]=v;c[i*3+1]=v*1.04;c[i*3+2]=v*1.12;}
+   else{a[i*3]=s[0]+Math.sin(i*12.9+t*3)*.25*k;a[i*3+1]=s[1]+t*1.6;a[i*3+2]=s[2]+Math.cos(i*7.1+t*2.6)*.25*k;const v=f*(.7+.3*Math.sin(t*20+i));c[i*3]=v;c[i*3+1]=v*.45;c[i*3+2]=v*.12;}}
+  pa.needsUpdate=true;ca.needsUpdate=true;}}
+/* ---------
+@@@@END
+@@@@OLD
+tand:1});});c1.castShado
+@@@@NEW
+tand:1});});{const sk=new THREE.InstancedMesh(new THREE.ConeGeometry(2.35,2.4,9),lam(0x16211c),pos.length);pos.forEach(([x,z,k],i)=>{s.set(k*(.9+rnd()*.2),k,k*(.9+rnd()*.2));q.setFromAxisAngle(new V3(0,1,0),rnd()*6.28);m.compose(new V3(x,2.15*k,z),q,s);sk.setMatrixAt(i,m);});sk.castShadow=true;scene.add(sk);q.set(0,0,0,1);}c1.castShado
+@@@@END
+@@@@OLD
+ene.add(gd);}addCol(54.8
+@@@@NEW
+ene.add(gd);for(const y of[.45,1.4,2.35]){const r=bm(.1,.16,3.9,MAT.post);r.position.set(54.9,y,s*2);scene.add(r);}const br=bm(.1,.16,3.5,MAT.post);br.position.set(54.88,1.4,s*2);br.rotation.x=s*.52;scene.add(br);}addCol(54.8
+@@@@END
