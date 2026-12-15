@@ -1,0 +1,33 @@
+@@@@OLD
+anvas></div>
+  <div id="
+@@@@NEW
+anvas></div><div id="st" hidden><i id="stf"></i><span id="stl"></span></div></div>
+  <div id="
+@@@@END
+@@@@OLD
+en></div>
+  <div id="mm"
+@@@@NEW
+en></div>
+  <div id="mmw"><div id="mm"
+@@@@END
+@@@@OLD
+surro</span></div></div>
+  <div id="wep" class="
+@@@@NEW
+surro</span></div></div></div>
+  <div id="wep" class="
+@@@@END
+@@@@OLD
+ <div id="tl"><div id="m
+@@@@NEW
+ <div id="tl"><div id="tlc"><div id="m
+@@@@END
+@@@@OLD
+"ind"></div>
+  <div id="
+@@@@NEW
+"ind"></div><div id="thr"></div><div id="seen"></div>
+  <div id="
+@@@@END
