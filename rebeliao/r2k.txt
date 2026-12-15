@@ -1,0 +1,20 @@
+@@@@OLD
+false};});
+
+/* ---------
+@@@@NEW
+false};});
+
+/* ---------- world props: 1945 set dressing (wire, hedgehogs, railway, chimneys, smoke, embers) ---------- */
+const PROPS={smoke:null,emb:null};
+// concertina wire: helix coils drawn as thin lines, cheap on phones and close to how real wire reads at night
+{const pts=[];const coil=(x1,z1,x2,z2,y,r,pitch)=>{const L=Math.hypot(x2-x1,z2-z1),ux=(x2-x1)/L,uz=(z2-z1)/L,px=-uz,pz=ux,turns=L/pitch,steps=Math.ceil(turns*8);let lx=0,ly=0,lz=0;for(let i=0;i<=steps;i++){const t=i/steps,a=t*turns*6.283,al=t*L,cr=r*(1+.12*Math.sin(a*.37));const x=x1+ux*al+px*Math.cos(a)*cr,y2=y+Math.sin(a)*cr,z=z1+uz*al+pz*Math.cos(a)*cr;if(i)pts.push(lx,ly,lz,x,y2,z);lx=x;ly=y2;lz=z;}};
+ const top=3.3,r=.3,pi=.34;coil(-55,-55,6,-55,top,r,pi);coil(14,-55,55,-55,top,r,pi);coil(55,-55,55,-4.4,top,r,pi);coil(55,4.4,55,55,top,r,pi);coil(55,55,-55,55,top,r,pi);coil(-55,55,-55,-55,top,r,pi);
+ coil(57.6,-15,57.6,-5.2,.42,.44,.3);coil(57.6,5.2,57.6,15,.42,.44,.3);coil(-53.6,-20,-53.6,20,.4,.4,.32);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x4d5259,transparent:true,opacity:.9}));l.frustumCulled=false;scene.add(l);}
+// steel for hedgehogs and rails
+MAT.steel=std(0x3c4046,{roughness:.55,metalness:.55});MAT.rust=std(0x4a3a2e,{roughness:.8,metalness:.25});MAT.sleeper=std(0x3a2f26,{roughness:.95});
+// Czech hedgehogs (anti-tank obstacles) at the gate and the forest roadblock
+{const spots=[[60,-9],[62.4,-13],[60.5,9.5],[62.6,13.2],[64.5,-6],[64.6,6.5],[3,-85],[17,-85],[-1,-84.5]];const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.17,.17,2.2),MAT.steel,spots.length*3);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),s=new V3(1,1,1);let k=0;
+
+@@@@END
