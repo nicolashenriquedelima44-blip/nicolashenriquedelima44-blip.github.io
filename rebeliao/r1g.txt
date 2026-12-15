@@ -1,0 +1,40 @@
+@@@@OLD
+;}catch(e){}function say
+@@@@NEW
+;}catch(e){}const SQ={q:[],t0:-9},SPK={Yosef:'#ff8a4c',Miriam:'#72d6c9'};
+function say
+@@@@END
+@@@@OLD
+me='glass'+(warn?' w':'');d.textContent=txt;if(touchMode)box.textContent='';box.appendChild(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),touchMode?1900:2400);}
+let subT=0
+@@@@NEW
+me='glass'+(it.warn?' w':'')+(it.pri>=3?' d':'');d.textContent=it.txt;box.appendChild(d);it.el=d;it.until=performance.now()+toastDur(it.txt);TQ.cur=it;}
+function tickToast(){if(TQ.cur&&performance.now()>TQ.cur.until){TQ.cur.el.remove();TQ.cur=null;if(TQ.q.length)showToast(TQ.q.shift());}}
+let subT=0
+@@@@END
+@@@@OLD
+de?1:0]:m);
+function toast(t,warn){const box=$('toasts'),txt=kt(t);for(const c of box.children)if(c.textContent===txt)return;const d=doc
+@@@@NEW
+de?1:0]:m);
+const TQ={cur:null,q:[]};
+function toastPri(t,warn){return warn?3:/chave|miss[aã]o|porta|onda|reinic|atordoado|vai bater|bala|colete|mochila/i.test(t)?2:1;}
+function toastDur(t){return Math.min(3600,1500+t.length*45);}
+function toast(t,warn,pri){const txt=kt(t);pri=pri||toastPri(txt,warn);const now=performance.now();if(TQ.cur&&TQ.cur.txt===txt){TQ.cur.until=now+toastDur(txt);return;}if(TQ.q.some(x=>x.txt===txt))return;const it={txt,warn,pri};if(!TQ.cur||pri>TQ.cur.pri){if(TQ.cur&&TQ.cur.pri>=2)TQ.q.unshift(TQ.cur);showToast(it);}else{TQ.q.push(it);TQ.q.sort((a,b)=>b.pri-a.pri);if(TQ.q.length>3)TQ.q.length=3;}}
+function showToast(it){const box=$('toasts');box.textContent='';const d=doc
+@@@@END
+@@@@OLD
+6"/></svg><span>Pulo</sp
+@@@@NEW
+6"/></svg><svg class="alt" viewBox="0 0 24 24"><path d="M3 12h10M8 7l-5 5 5 5M15 5c3.3 1.2 5.5 4 5.5 7s-2.2 5.8-5.5 7"/></svg><span>Pulo</sp
+@@@@END
+@@@@OLD
+label="Pular"><svg viewBox="0 
+@@@@NEW
+label="Pular ou esquivar"><svg class="main" viewBox="0 
+@@@@END
+@@@@OLD
+4"/></svg><span id="t-fi
+@@@@NEW
+4"/></svg><svg id="fi-fist" viewBox="0 0 24 24" style="display:none"><path d="M7.5 11V8.6a1.6 1.6 0 0 1 3.2 0V11M10.7 10.2V7.6a1.6 1.6 0 0 1 3.2 0v2.8M13.9 10.4V8.4a1.6 1.6 0 0 1 3.2 0v3.2M17.1 11.2a1.5 1.5 0 0 1 3 .3c0 4.6-2.6 8.5-7.4 8.5h-1.6c-2.7 0-4.4-1.6-5-3.8l-.8-3c-.4-1.4 1.2-2.4 2.3-1.5L9 13"/></svg><svg id="fi-knife" viewBox="0 0 24 24" style="display:none"><path d="M4.5 19.5l4.2-4.2M7.2 13.8l3 3M9.6 14.4 19 5c.9-.9 1.9-.3 1.5 1-1 3.4-4.8 7.6-8.4 10"/></svg><span id="t-fi
+@@@@END
