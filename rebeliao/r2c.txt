@@ -1,0 +1,42 @@
+@@@@OLD
+9:2.8);if(g.state==='combat'&&g.lostT>13){g.state='search';g.t=0;g.detect=.6;}}
+   if(g.s
+@@@@NEW
+9:2.8);if(g.kind!=='mg')g.crouch=0;if(g.state==='combat'&&g.lostT>8){g.state='search';g.t=0;g.detect=.6;if(S.step<7)S.alertT=Math.max(S.alertT||0,30);}}
+   if(g.s
+@@@@END
+@@@@OLD
+.p.z,dt,9);}else g.spd=lerp(g.spd,0,Math.min(1,dt*5));
+    g.fireCd
+@@@@NEW
+.p.z,dt,9);}
+    else if(g.state==='combat'&&g.role==='flank'&&!(g.wind>0)){g.flT=(g.flT||0)-dt;if(g.flT<=0){g.flT=2+rnd()*2.2;g.side=rnd()<.5?1:-1;}const ux=(g.pos.x-tg.p.x)/d,uz=(g.pos.z-tg.p.z)/d,cl=d>12?1.4:d<7?-.8:0,ox=g.pos.x,oz=g.pos.z;moveEnt(g,g.pos.x+uz*g.side*2.4-ux*cl,g.pos.z-ux*g.side*2.4-uz*cl,dt,1.9);if(Math.hypot(g.pos.x-ox,g.pos.z-oz)<dt*.35){g.side=-g.side;g.flT=1.5;}face(g,tg.p.x,tg.p.z,dt,9);}
+    else{g.spd=lerp(g.spd,0,Math.min(1,dt*5));if(g.kind!=='mg'&&g.state==='combat')g.crouch=d>9&&g.role==='hold'?1:0;}
+    if(g.kind!=='mg'&&(g.spd>.4||d<5))g.crouch=0;
+    g.fireCd
+@@@@END
+@@@@OLD
+=0){g.wind=.42;if(!S.dgHin
+@@@@NEW
+=0){g.wind=.58;tone(300,.12,.13,'triangle',780);if(!S.dgHin
+@@@@END
+@@@@OLD
+=.3;if(d<2.4){const k=1/
+@@@@NEW
+=.3;if(d<2.4&&!(P.act&&P.act.type==='dodge')){const k=1/
+@@@@END
+@@@@OLD
+g.yaw+=dt*1.1*g.side;if(g.t>16){g.state='patrol';g.detect=0;}}break;}
+  ca
+@@@@NEW
+g.yaw+=dt*1.5*g.side;break;}
+   if(g.spots.length&&g.t<34){const q=g.spots[0];g.spT+=dt;if(moveEnt(g,q[0],q[1],dt,1.7)||Math.hypot(q[0]-g.pos.x,q[1]-g.pos.z)<.6||g.spT>6){g.spots.shift();g.spT=0;g.look2=.9+rnd()*.8;g.side=-g.side;}break;}
+   g.spots=null;g.state='patrol';g.detect=Math.min(g.detect,.2);break;}
+  ca
+@@@@END
+@@@@OLD
+);break;}if(d2(g.pos,g.last)>1.2&&g.t<14)moveEnt(g,g.last.x,g.last.z,dt,2.1);else{g.spd=lerp(g
+@@@@NEW
+);break;}if(!g.spots){if(d2(g.pos,g.last)>1.2&&g.t<14){moveEnt(g,g.last.x,g.last.z,dt,2.1);break;}g.spots=[];for(let i=0;i<3;i++){const a=rnd()*6.283,r=3+rnd()*5;g.spots.push([g.last.x+Math.sin(a)*r,g.last.z+Math.cos(a)*r]);}g.look2=1.3;g.spT=0;}
+   if(g.look2>0){g.look2-=dt;g.spd=lerp(g
+@@@@END
