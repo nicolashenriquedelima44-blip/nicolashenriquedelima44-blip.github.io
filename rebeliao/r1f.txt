@@ -1,0 +1,55 @@
+@@@@OLD
+1.05,.95);
+ C.k=lerp(C.k,P.aiming?1:0,Math.min(1,dt*11));C.side=lerp(C.side,S.shoulder,Math.min(1,dt*8));C.cr=lerp(C.cr,P.cr,Math.min(1,dt*8));C.sp=lerp(C.sp,P.sprinting?1:0,Math.min(1,dt*4));
+ const D=lerp(3.3,1.45,C.k)+C.sp*.5,Sx=lerp(.62,.74,C.k)*C.side,U=lerp(.3,.16,C.k);const fov=lerp(68,44,C.k)+C.sp*6;if(Math.abs
+@@@@NEW
+1.05,.95);
+ const e=k=>1-Math.exp(-dt*k);
+ C.k=lerp(C.k,P.aiming?1:0,e(14));C.side=lerp(C.side,S.shoulder,e(8));C.cr=lerp(C.cr,P.cr,e(8));C.sp=lerp(C.sp,P.sprinting?1:0,e(4));
+ // combat framing: a fighter within reach pulls the camera back and toward the middle
+ const th=S.mode==='play'&&!P.dead?nearThreat(4.6):null;C.fi=lerp(C.fi||0,th&&!P.aiming?1:0,e(3));
+ const ko=P.act&&P.act.type==='ko'?1:0;C.ko=lerp(C.ko||0,ko,e(ko?7:3));
+ if(th&&touchMode&&!P.aiming&&!ko&&S.t-(C.lookT||-9)>.8){let df=Math.atan2(th.pos.x-P.pos.x,th.pos.z-P.pos.z)-S.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));if(Math.abs(df)>.55)S.yaw+=df*e(1.8);}
+ const D=lerp(3.3,1.45,C.k)+C.sp*.5+C.fi*.5-C.ko*1.05,Sx=(lerp(.62,.74,C.k)*(1-.42*C.fi)+C.ko*.5)*C.side,U=lerp(.3,.16,C.k)+C.fi*.1-C.ko*.14;
+ const fov=lerp(68,44,C.k)+C.sp*6+C.fi*3-C.ko*8;if(Math.abs
+@@@@END
+@@@@OLD
+0034)*S.sens;S.yaw-=mdx*
+@@@@NEW
+0034)*S.sens;if(mdx||mdy||tmx||tmy)C.lookT=S.t;S.yaw-=mdx*
+@@@@END
+@@@@OLD
+ontrado',1);break;}}}
+ s
+@@@@NEW
+ontrado',1);ping(o.pos.x,o.pos.z,'#ff9a4a',7);break;}}}
+ s
+@@@@END
+@@@@OLD
+oise(pos,r){const near=[
+@@@@NEW
+oise(pos,r){ping(pos.x,pos.z,'#ffd27a',Math.min(r,44));const near=[
+@@@@END
+@@@@OLD
+);SND.alarm();}g.state=g
+@@@@NEW
+);SND.alarm();ping(g.pos.x,g.pos.z,'#ff3b2a',8);}g.state=g
+@@@@END
+@@@@OLD
+ateTextNode(kt(txt)));s.appendChild(sp);subT=dur;}
+function setObj(o,sub){H.ro=o;H.rs=
+@@@@NEW
+ateTextNode(l.txt));s.appendChild(sp);subT=l.dur;SQ.t0=S.t;}
+function setObj(o,sub){if(H.ro!==o){const m=$('mis');m.classList.remove('new');void m.offsetWidth;m.classList.add('new');}H.ro=o;H.rs=
+@@@@END
+@@@@OLD
+textContent=who+': ';sp.appendCh
+@@@@NEW
+textContent=l.who+': ';if(SPK[l.who])b.style.color=SPK[l.who];sp.appendCh
+@@@@END
+@@@@OLD
+bsOn)return;const s=$('s
+@@@@NEW
+bsOn)return;const l={who,txt:kt(txt)};l.dur=Math.max(Math.min(dur,7),Math.min(7,1.8+l.txt.length*.055));if(subT>0&&S.t>=SQ.t0&&S.t-SQ.t0<1.6){if(SQ.q.length<2)SQ.q.push(l);return;}showSay(l);}
+function showSay(l){const s=$('s
+@@@@END
