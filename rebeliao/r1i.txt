@@ -1,0 +1,61 @@
+@@@@OLD
+}}
+</style>
+<div id="tou
+@@@@NEW
+}}
+</style>
+<style>
+:root{--il:env(safe-area-inset-left,0px);--ir:env(safe-area-inset-right,0px);--it:env(safe-area-inset-top,0px);--ib:env(safe-area-inset-bottom,0px);--sl:max(10px,var(--il));--sr:max(10px,var(--ir));--st:max(8px,var(--it));--sb:max(8px,var(--ib));--mm:clamp(88px,25vh,118px)}
+#pad{right:var(--ir);bottom:var(--ib)}
+#pad2{right:max(12px,var(--ir));top:calc(var(--st) + 54px)}
+#t-gx{right:calc(max(12px,var(--ir)) + 54px);top:calc(var(--st) + 110px)}
+#beam{display:none!important}
+#mmw{position:absolute;left:clamp(8px,2vw,20px);bottom:clamp(8px,2vw,20px);display:grid;gap:6px;justify-items:center}
+#mmw #mm{position:relative;left:auto;bottom:auto}
+#st{display:flex;align-items:center;position:relative;overflow:hidden;padding:3px 10px 4px;border-radius:10px;background:rgba(8,12,18,.66);font:600 11px/1.2 Oswald,sans-serif;letter-spacing:.07em;color:#e9edf2;white-space:nowrap;border:1px solid rgba(255,255,255,.14)}
+#st[hidden]{display:none}
+#st i{position:absolute;left:0;bottom:0;height:2px;width:0;background:currentColor;transition:width .15s}
+#st span{position:relative}
+#st.g{color:#a6e6bb;border-color:rgba(120,220,150,.4)}
+#st.y{color:#ffe08a;border-color:rgba(255,224,138,.45)}
+#st.o{color:#ffb07a;border-color:rgba(255,150,80,.7);background:rgba(64,28,8,.78)}
+#st.r{color:#fff;border-color:#ff4a36;background:rgba(150,20,10,.82)}
+#st.b{color:#eef4ff;border-color:rgba(200,220,255,.7);background:rgba(40,54,76,.8)}
+#thr{position:absolute;inset:0;overflow:hidden}
+#thr i{position:absolute;left:0;top:0;width:0;height:0;margin:-9px 0 0 -10px;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:15px solid #ff3b2a;filter:drop-shadow(0 0 3px rgba(0,0,0,.75))}
+#thr i.o{border-bottom-color:#ff9a4a}
+#seen{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,transparent 48%,rgba(255,40,20,.6))}
+#seen.on{animation:seen 1.2s ease-out}
+@keyframes seen{0%{opacity:1}100%{opacity:0}}
+#toasts div.d{color:#fff;background:rgba(150,20,10,.84);border:1px solid #ff6a4a;font-weight:600;letter-spacing:.07em}
+#mis.new{animation:objin .7s ease-out}
+@keyframes objin{0%{transform:translateX(-12px);opacity:0;box-shadow:0 0 0 2px var(--em)}55%{opacity:1;box-shadow:0 0 0 2px var(--em)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+.touch #tl{left:var(--sl);top:var(--st);display:flex;gap:10px;align-items:flex-start;max-width:calc(100vw - var(--sl) - var(--sr) - 210px)}
+.touch #tlc{display:grid;gap:6px;justify-items:start;min-width:0;max-width:340px}
+.touch #mmw{position:relative;left:auto;bottom:auto;flex:none}
+.touch #mm{width:var(--mm);opacity:1}
+.touch #mobj{font-size:15px}
+.touch #msub{font-size:13px}
+.touch #cut{position:relative;left:auto;top:auto;bottom:auto;transform:none}
+.touch #wep{right:calc(var(--sr) + 54px);top:var(--st)}
+#t-pause{left:auto;right:var(--sr);top:var(--st);margin-left:0}
+.touch #toasts{top:calc(var(--st) + 24vh);width:min(52vw,440px)}
+.touch #subs{bottom:calc(var(--sb) + 2px);width:min(46vw,430px)}
+#t-act{bottom:calc(var(--sb) + 62px)}
+#t-act.ko{animation:kop .9s ease-in-out infinite}
+@keyframes kop{0%,100%{box-shadow:0 0 0 0 rgba(255,90,36,0)}50%{box-shadow:0 0 0 7px rgba(255,90,36,.38)}}
+.tb{transition:scale .08s,background-color .12s,border-color .12s}
+.tb.pr{scale:.9;background-color:rgba(255,255,255,.3)!important;border-color:#fff!important}
+#t-fire.pr{background-color:rgba(255,110,60,.6)!important}
+.tb .alt{display:none}
+#t-jump.dg .alt{display:block}#t-jump.dg .main{display:none}
+#t-jump.dg{background-color:rgba(255,160,60,.24);border-color:rgba(255,175,95,.85)}
+#t-jump.hot{animation:hot .28s ease-in-out infinite alternate;background-color:rgba(255,60,30,.5);border-color:#ff7a5a}
+@keyframes hot{to{scale:1.14}}
+#t-cmb{position:absolute;left:50%;top:-13px;transform:translateX(-50%);display:flex;gap:5px;opacity:0;transition:opacity .15s}#t-cmb.on{opacity:1}
+#t-cmb b{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+#t-cmb b.on{background:#ffb08a;box-shadow:0 0 6px #ff7a4a}
+</style>
+<div id="tou
+@@@@END
