@@ -1,0 +1,86 @@
+@@@@OLD
+idden=true;
+ if(touchMod
+@@@@NEW
+idden=true;
+ hudStatus();hudThreats();
+ if(touchMod
+@@@@END
+@@@@OLD
+=Math.round(Math.hypot(t.x-P.pos.x,t.z-P.pos.z))+' m';}else
+@@@@NEW
+=Math.round(dist)+' m';}else
+@@@@END
+@@@@OLD
+yle.display='block';$('m
+@@@@NEW
+yle.display=dist<2.6?'none':'block';$('m
+@@@@END
+@@@@OLD
+.y*.5+.5)*h;if(pv.z>1){x=w-x;y=h-y;}const m=40;const off=pv.z>1||x<m||x>w-m||y<m||y>h-m;if(off){const cx=w/2,cy=h/2;let dx=x-cx,dy=y-cy;if(pv.z>1&&Math.abs(dy)<1)dy=h;const k=Math.min((w/2-m)/Math.abs(dx||1e-3),(h/2-m)/Math.abs(dy||1e-3));x=cx+dx*k;y=cy+dy*k;}mk.style.t
+@@@@NEW
+.y*.5+.5)*h;const off=pv.z>1||x<w*.06||x>w*.94||y<h*.2||y>h*.9;if(off){const dx=t.x-P.pos.x,dz=t.z-P.pos.z,f=Math.sin(S.yaw),fz=Math.cos(S.yaw);[x,y]=edgePos(Math.atan2(dx*-Math.cos(S.yaw)+dz*Math.sin(S.yaw),dx*f+dz*fz));y+=38;}else{y=Math.max(y,h*.24+38);if(x<(H.xl||0)+24&&y<(H.yl||0)+38)y=H.yl+38;if(x>(H.xr||w)-24&&y<(H.yr||0)+38)y=H.yr+38;}mk.style.t
+@@@@END
+@@@@OLD
+;if(s&&s.tgt){const t=s.tgt();pv.set(t.x,(t.y||0)+1.8,t.z).projec
+@@@@NEW
+;if(s&&s.tgt&&!(P.act&&P.act.type==='ko')){const t=s.tgt(),dist=Math.hypot(t.x-P.pos.x,t.z-P.pos.z);pv.set(t.x,(t.y||0)+(GUARDS.some(q=>q.pos===t)?2.8:1.8),t.z).projec
+@@@@END
+@@@@OLD
+
+ // marker
+ const s=STE
+@@@@NEW
+
+ // marker
+ hudRects(dt);
+ const s=STE
+@@@@END
+@@@@OLD
+;if(subT<=0)$('subs').textContent='';}
+ if(H.subT
+@@@@NEW
+;if(subT<=0){$('subs').textContent='';if(SQ.q.length)showSay(SQ.q.shift());}}
+ if(H.subT
+@@@@END
+@@@@OLD
+g.ind=null;}}
+function resetWorld(){for(const g 
+@@@@NEW
+g.ind=null;}if(g.thr){g.thr.remove();g.thr=null;}}
+function resetWorld(){TQ.q.length=0;if(TQ.cur){TQ.cur.el.remove();TQ.cur=null;}SQ.q.length=0;SQ.t0=-9;subT=0;$('subs').textContent='';for(const g 
+@@@@END
+@@@@OLD
+],look:0}];
+function cle
+@@@@NEW
+],look:0}];
+const PINGS=[];function ping(x,z,c,r){PINGS.push({x,z,c,r:r||6,t0:performance.now()});if(PINGS.length>10)PINGS.shift();}
+function cle
+@@@@END
+@@@@OLD
+);SND.alarm();for(const 
+@@@@NEW
+);SND.alarm();ping(P.pos.x,P.pos.z,'#dfe9ff',10);for(const 
+@@@@END
+@@@@OLD
+os:[-30,0,6]},
+ {o:'Derr
+@@@@NEW
+os:[-30,0,6],rt:[[-30.3,4],[-33.8,4],[-41,1.2]]},
+ {o:'Derr
+@@@@END
+@@@@OLD
+s:[-36,0,11]},
+ {o:'Forj
+@@@@NEW
+s:[-36,0,11],rt:[[-46,10.6],[-33.6,10.4],[-31.6,10.2]]},
+ {o:'Forj
+@@@@END
+@@@@OLD
+os:[-51,0,38]},
+ {o:'Noc
+@@@@NEW
+os:[-51,0,38],rt:[[-51,31],[-51,14],[-46,10.6],[-34,10.4]]},
+ {o:'Noc
+@@@@END
