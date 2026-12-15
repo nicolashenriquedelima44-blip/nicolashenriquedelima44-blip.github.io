@@ -1,0 +1,5 @@
+@@@@OLD
+u golpear"><svg viewBox="0 
+@@@@NEW
+u golpear"><i id="t-cmb"><b></b><b></b><b></b></i><svg id="fi-gun" viewBox="0 
+@@@@END
